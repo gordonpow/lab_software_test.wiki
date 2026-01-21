@@ -16,6 +16,8 @@
 cd lab_software_test/Back_end
 ```
 
+---
+
 ### 步驟 2：建立並啟動虛擬環境 (建議)
 為了避免套件衝突，建議建立虛擬環境。
 
@@ -29,27 +31,43 @@ cd lab_software_test/Back_end
     python3 -m venv venv
     source venv/bin/activate
     ```
+*   **conda**
+    ```bash
+    conda create -n myenv python=3.10
+    conda activate myenv
+    ```
+
+---
 
 ### 步驟 3：安裝依賴套件
-使用 `requirements.txt` 安裝所有需要的 Python 套件。
+安裝需要的 Python 套件。
+```bash
+pip install django django-cors-headers requests
+```
+
+---
+
+### 步驟 4：建立專案
+
+建立專案資料夾
 
 ```bash
-pip install -r requirements.txt
+django-admin startproject my_backend .
 ```
-*注意：如果安裝 `opencv-python` 遇到問題，請確保 pip 已更新至最新版本 (`pip install --upgrade pip`)。*
 
-### 步驟 4：執行資料庫遷移
-初始化資料庫結構。
+*    **注意**：my_backend 是你的專案名稱，可以自定義。
 
+---
+
+### 步驟 4-1：建立管理員帳號
 ```bash
-python manage.py migrate
+python manage.py createsuperuser
 ```
+* **注意**：建立管理員帳號後，可以透過 `http://localhost:8000/admin/` 登入管理後台。
+* 
+---
 
 ### 步驟 5：啟動開發伺服器
 執行以下指令啟動 Django 伺服器。
-
-```bash
-python manage.py runserver
-```
 
 伺服器預設將在 `http://127.0.0.1:8000/` 運行。

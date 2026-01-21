@@ -8,18 +8,29 @@
 
 ## 手把手步驟
 
-### 步驟 1：進入前端目錄
-打開新的終端機視窗，進入 `lab_software_test/Front_end` 資料夾。
+### 步驟 1：建立 React 專案
+
+使用 `npx create-react-app` 建立專案。
 
 ```bash
-cd lab_software_test/Front_end
+npx create-react-app Front_end
+```
+* **注意**：Front_end 是你的專案名稱，可以自定義。
+  
+---
+
+### 步驟 2：進入前端目錄
+打開新的終端機視窗，進入 `Front_end` 資料夾。
+
+```bash
+cd Front_end
 ```
 
-### 步驟 2：安裝依賴套件
+### 步驟 2：安裝依賴套件    
 下載 `package.json` 中定義的所有 Node 模組。
 
 ```bash
-npm install
+npm install axios
 ```
 
 ### 步驟 3：啟動開發伺服器
@@ -31,4 +42,4 @@ npm start
 
 伺服器預設將在 `http://localhost:3000/` 運行。
 
-> **注意**：如果前端需要呼叫後端 API，請確保 Django 後端伺服器 (Port 8000) 已經啟動。
+* **注意**：如果前端需要呼叫後端 API，請確保 Django 後端伺服器 (Port 8000) 已經啟動。

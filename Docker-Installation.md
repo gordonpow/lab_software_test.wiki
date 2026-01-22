@@ -5,16 +5,23 @@
 ## 前置需求
 *   已安裝 **Docker** Desktop (Windows/Mac) 或 Docker Engine (Linux)。
 
-## Django
+---
 
-#### 1. 導出你的 Conda 環境套件
+## 1. Django 後端 Docker 化
+
+### 步驟 1：導出 Conda 環境套件
+若您使用 Conda，可以先導出套件列表：
+
 ```bash
 pip freeze > requirements.txt
 ```
+
 ---
 
-#### 2.建立 Dockerfile
-```bash
+### 步驟 2：建立 Dockerfile
+在 `Back_end` 資料夾中建立或確認 `Dockerfile` 內容：
+
+```dockerfile
 # 1. 使用 Python 3.10 Slim 版本 (輕量化)
 FROM python:3.10-slim
 
@@ -45,22 +52,23 @@ CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
 
 ---
 
-#### 3.執行打包指令
+### 步驟 3：建立 Docker 映像檔 (Build)
+在 `Back_end` 目錄下執行：
 
 ```bash
 docker build -t ai-backend .
 ```
-* **注意**：ai-backend 是你的映像檔名稱，可以自定義。
+> **注意**：`ai-backend` 是映像檔名稱，可以自定義。
+
 ---
 
-#### 3. 執行容器
-* -d: 背景執行
-* -p 8000:8000: 將電腦的 8000 對應到容器的 8000
-* -v: 掛載資料夾，確保影片(media)和資料庫(db.sqlite3)不會因為重啟容器而消失
-* --name my-backend-container: 給容器取名
+### 步驟 4：建立並執行容器 (Run)
+* `-d`: 背景執行
+* `-p 8000:8000`: 將主機的 8000 Port 對應到容器的 8000 Port
+* `-v`: 掛載資料夾，確保 `media` 和 `db.sqlite3` 檔案不會因容器重啟而遺失
+* `--name`: 指定容器名稱
 
 ```bash
-
 docker run -d \
   -p 8000:8000 \
   -v "$(pwd)/media:/app/media" \
@@ -71,12 +79,12 @@ docker run -d \
 
 ---
 
-## React + Nginx
-### 1. 準備設定檔
-* **建立 Nginx 設定檔**:在`Front_end`新增個叫`nginx.conf`的檔案
-這是為了讓 React Router (單頁應用) 能夠正常運作
+## 2. React + Nginx 前端 Docker 化
 
-```bash
+### 步驟 1：準備 Nginx 設定檔
+在 `Front_end` 資料夾中建立 `nginx.conf`，這是為了讓 React Router (單頁應用) 能夠正常運作。
+
+```nginx
 server {
     listen 80;
     server_name localhost;
@@ -97,8 +105,10 @@ server {
 
 ---
 
-### 2. 建立 Dockerfile
-```bash
+### 步驟 2：建立 Dockerfile
+在 `Front_end` 資料夾中建立 `Dockerfile`：
+
+```dockerfile
 # --- 第一階段：編譯 (Build Stage) ---
 FROM node:18-alpine as build
 
@@ -130,21 +140,22 @@ CMD ["nginx", "-g", "daemon off;"]
 
 ---
 
-### 3. 執行打包指令
-請在終端機進入 Front_end 資料夾，執行：
+### 步驟 3：建立 Docker 映像檔 (Build)
+在 `Front_end` 資料夾下執行：
+
 ```bash
 docker build -t ai-frontend .
 ```
-* **注意**：ai-frontend 是你的映像檔名稱，可以自定義。
+> **注意**：`ai-frontend` 是映像檔名稱，可以自定義。
+
 ---
 
-### 4. 執行容器
-* -d: 背景執行
-* -p 80:80: 將電腦的 80 對應到容器的 80
-* --name my-frontend-container: 給容器取名
+### 步驟 4：建立並執行容器 (Run)
+* `-d`: 背景執行
+* `-p 80:80`: 將主機的 80 Port 對應到容器的 80 Port
+* `--name`: 指定容器名稱
 
-
-Linux
+**Linux / Mac**
 ```bash
 docker run -d \
   -p 80:80 \
@@ -152,8 +163,7 @@ docker run -d \
   ai-frontend
 ```
 
-Windows
+**Windows**
 ```bash
-docker run -d -p 9090:80 --name my-frontend-container ai-frontend
+docker run -d -p 80:80 --name my-frontend-container ai-frontend
 ```
----

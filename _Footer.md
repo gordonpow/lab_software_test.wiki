@@ -1,8 +1,6 @@
 ---
 <p align="center">
   <b>[[🏠 首頁|Home]]</b> | 
-  <b>[[💬 常見問題|FAQ]]</b> | 
-  <b>[[✉️ 聯繫作者|Contact]]</b> | 
   <b><a href="#top">回到頂部 ↑</a></b>
 </p>
 
